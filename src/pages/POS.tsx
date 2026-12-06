@@ -615,8 +615,13 @@ export default function POS() {
   return (
     <div className="max-w-[1600px] mx-auto grid lg:grid-cols-[1fr_400px] gap-4 h-[calc(100vh-140px)]">
       {/* Product panel */}
-      <div className="neu p-4 flex flex-col min-h-0">
-        <div className="flex items-center gap-2 mb-3">
+      <div className="neu overflow-hidden flex flex-col min-h-0">
+        <div className="panel-head">
+          <Package className="h-5 w-5" /> Products
+          <span className="ml-auto text-xs font-semibold text-charcoal-foreground/70">{filteredProducts.length} items</span>
+        </div>
+        <div className="p-4 flex flex-col min-h-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
           <div className="grid grid-cols-2 gap-1 neu-inset-sm p-1 w-[220px]">
             {(["retail", "wholesale"] as const).map((c) => (
               <button
@@ -653,15 +658,15 @@ export default function POS() {
                 key={p.id}
                 disabled={out}
                 onClick={() => addToCart(p)}
-                className={`neu-pressable p-3 text-left disabled:opacity-50 disabled:cursor-not-allowed`}
+                className={`neu-pressable p-3.5 text-left hover:border-primary active:border-primary disabled:opacity-50 disabled:cursor-not-allowed`}
               >
-                <div className="neu-inset-sm w-9 h-9 rounded-lg flex items-center justify-center mb-2">
-                  <Package className="h-4 w-4 text-primary" />
+                <div className="w-10 h-10 rounded-full bg-charcoal text-charcoal-foreground flex items-center justify-center mb-2">
+                  <Package className="h-5 w-5" />
                 </div>
-                <div className="text-sm font-semibold line-clamp-2 min-h-[2.5rem]">{p.name}</div>
+                <div className="text-[15px] font-bold line-clamp-2 min-h-[2.5rem]">{p.name}</div>
                 <div className="text-[10px] uppercase text-muted-foreground mt-0.5">{p.unit}</div>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="font-bold text-primary">{money(effectivePrice(p, channel))}</span>
+                  <span className="text-base font-bold text-primary tabular-nums">{money(effectivePrice(p, channel))}</span>
                   {channel === "wholesale" && Number(p.wholesale_price) !== Number(p.selling_price) && p.wholesale_price != null && (
                     <span className="text-[10px] text-muted-foreground line-through mr-1">{money(p.selling_price)}</span>
                   )}
@@ -676,19 +681,20 @@ export default function POS() {
             <div className="col-span-full text-center text-muted-foreground py-10 text-sm">No products match.</div>
           )}
         </div>
+        </div>
       </div>
 
       {/* Cart panel */}
-      <div className="neu p-4 flex flex-col min-h-0">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <ShoppingCart className="h-4 w-4 text-primary" />
-            <h3 className="font-bold">Current sale</h3>
-          </div>
+      <div className="neu overflow-hidden flex flex-col min-h-0">
+        <div className="panel-head">
+          <ShoppingCart className="h-5 w-5 text-primary" />
+          <h3 className="text-base">Current sale</h3>
+          <span className="text-xs font-semibold text-charcoal-foreground/70">{cart.length} line{cart.length === 1 ? "" : "s"}</span>
           {cart.length > 0 && (
-            <button onClick={clearCart} className="text-xs text-destructive neu-pressable px-2 py-1">Clear</button>
+            <button onClick={clearCart} className="ml-auto text-xs font-semibold rounded-md bg-destructive text-destructive-foreground px-2.5 py-1">Clear</button>
           )}
         </div>
+        <div className="p-4 flex flex-col min-h-0 flex-1">
 
         <div className="mb-3">
           <CustomerPicker
@@ -761,26 +767,27 @@ export default function POS() {
             <input type="number" step="0.01" value={discount} onChange={(e) => setDiscount(e.target.value)}
               className="neu-input w-24 text-right py-1 text-sm" />
           </div>
-          <div className="flex items-center justify-between text-lg pt-2">
-            <span className="font-semibold">Total</span>
-            <span className="font-bold text-primary">{money(total)}</span>
+          <div className="mt-2 rounded-lg bg-charcoal text-charcoal-foreground px-4 py-3 flex items-center justify-between">
+            <span className="text-sm font-semibold uppercase tracking-wide text-charcoal-foreground/75">Total due</span>
+            <span className="font-[family-name:var(--font-display)] text-3xl font-bold text-primary tabular-nums">{money(total)}</span>
           </div>
         </div>
 
         <button
           disabled={cart.length === 0}
           onClick={() => setShowCheckout(true)}
-          className="neu-success mt-3 py-3 font-semibold flex items-center justify-center gap-2 text-white disabled:opacity-50"
+          className="neu-primary mt-3 py-4 text-lg font-bold flex items-center justify-center gap-2 disabled:opacity-50"
         >
-          <Check className="h-4 w-4" /> Charge {money(total)}
+          <Check className="h-5 w-5" /> Charge {money(total)}
         </button>
+        </div>
       </div>
 
       {/* Checkout */}
       {showCheckout && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+            className="neu bg-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold">
                 Payment
@@ -939,7 +946,7 @@ export default function POS() {
         <>
           <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 print:hidden">
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-              className="neu bg-background w-full max-w-sm p-6 text-center">
+              className="neu bg-card w-full max-w-sm p-6 text-center">
               <div className="w-14 h-14 rounded-full bg-[color-mix(in_oklab,var(--success)_20%,transparent)] text-[color:var(--success)] flex items-center justify-center mx-auto mb-3">
                 <Check className="h-7 w-7" />
               </div>
@@ -1095,7 +1102,7 @@ export function CustomerPicker({
         </button>
       </div>
       {open && (
-        <div className="absolute z-40 mt-1 left-0 right-0 neu bg-background p-2 max-h-72 overflow-y-auto shadow-xl">
+        <div className="absolute z-40 mt-1 left-0 right-0 neu bg-card p-2 max-h-72 overflow-y-auto shadow-xl">
           <div className="neu-inset-sm flex items-center gap-2 px-2 py-1.5 mb-2">
             <Search className="h-3.5 w-3.5 text-muted-foreground" />
             <input
@@ -1181,7 +1188,7 @@ export function NewCustomerModal({ onClose, onCreated }: { onClose: () => void; 
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="neu bg-background w-full max-w-md p-6"
+        className="neu bg-card w-full max-w-md p-6"
       >
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold flex items-center gap-2">

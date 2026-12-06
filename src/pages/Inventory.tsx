@@ -496,7 +496,7 @@ export default function Inventory() {
       {openAdj && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6">
+            className="neu bg-card w-full max-w-lg p-6">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-xl font-bold">Stock adjustment</h2>
               <button onClick={() => setOpenAdj(false)} className="neu-pressable p-2">
@@ -552,7 +552,7 @@ export default function Inventory() {
       {openCount && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6">
+            className="neu bg-card w-full max-w-lg p-6">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-xl font-bold">Physical stock count</h2>
               <button onClick={() => setOpenCount(false)} className="neu-pressable p-2">

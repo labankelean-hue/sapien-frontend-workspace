@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   DollarSign, TrendingUp, ShoppingBag, Package, AlertTriangle,
-  CreditCard, Users, Receipt,
+  CreditCard, Users, Receipt, ShoppingCart, Boxes, BarChart3, Zap,
+  Settings as SettingsIcon,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid,
   BarChart, Bar,
@@ -375,154 +377,173 @@ export default function Dashboard() {
     );
   }
 
+  const quickActions = [
+    { to: "/pos", label: "New Sale", icon: ShoppingCart, roles: ["admin", "super_admin", "manager", "cashier"] },
+    { to: "/products", label: "Products", icon: Package, roles: ["admin", "super_admin", "manager"] },
+    { to: "/customers", label: "Customers", icon: Users, roles: ["admin", "super_admin", "manager", "cashier"] },
+    { to: "/inventory", label: "Stock", icon: Boxes, roles: ["admin", "super_admin", "manager"] },
+    { to: "/reports", label: "View Reports", icon: BarChart3, roles: ["admin", "super_admin", "manager"] },
+    { to: "/settings", label: "Settings", icon: SettingsIcon, roles: ["admin", "super_admin"] },
+  ].filter((a) => hasAnyRole(a.roles as Parameters<typeof hasAnyRole>[0]));
+
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
-        <p className="text-sm text-muted-foreground">{greeting},</p>
-        <h1 className="text-2xl font-bold tracking-tight">
-          {profile?.full_name ?? "Administrator"}
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Here's what's happening at Sapien Farmcare today.
-        </p>
-        <p className="text-xs text-muted-foreground mt-2">
+    <div className="space-y-4">
+      <div className="neu px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-xs font-semibold text-muted-foreground">{greeting},</div>
+          <h1 className="text-2xl font-bold tracking-tight truncate">
+            {profile?.full_name ?? "Administrator"}
+          </h1>
+        </div>
+        <div className="text-xs font-medium text-muted-foreground">
           {live.lastSyncedAt
             ? `Last successful sync: ${dateTime(new Date(live.lastSyncedAt).toISOString())}`
             : "No successful sync yet on this device."}
           {!live.online && " · Offline"}
-        </p>
-        {staleAt && (
-          <div className="neu p-3 mt-4 flex items-center gap-2 text-xs text-[color:var(--warning)]">
-            <WifiOff className="h-4 w-4" />
-            {stats
-              ? `Showing a cached snapshot from ${dateTime(new Date(staleAt).toISOString())}. Not real-time — figures may be behind the server.`
-              : "Live dashboard data is unavailable offline and no cached snapshot exists yet."}
-          </div>
-        )}
-        {!staleAt && dataSource === "local" && (
-          <div className="neu p-3 mt-4 flex items-center gap-2 text-xs text-[color:var(--warning)]">
-            <WifiOff className="h-4 w-4" />
-            Server unreachable — computed from this device's synced copy
-            {live.lastSyncedAt ? ` (last synced ${dateTime(new Date(live.lastSyncedAt).toISOString())})` : ""},
-            plus queue below. Not confirmed server figures.
-          </div>
-        )}
-        {!staleAt && pendingInfo.count > 0 && (
-          <div className="neu-inset-sm px-3 py-2 mt-3 text-xs text-[color:var(--warning)]">
-            Includes {pendingInfo.count} queued offline sale{pendingInfo.count === 1 ? "" : "s"} worth{" "}
-            {money(pendingInfo.total)} awaiting server confirmation
-            {pendingInfo.repayments > 0 ? `, and ${money(pendingInfo.repayments)} of queued credit repayments` : ""}.
-            These are local projections, not final figures.
-          </div>
-        )}
-      </motion.div>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+      {staleAt && (
+        <div className="neu p-3 flex items-center gap-2 text-xs font-semibold text-[color:var(--warning)]">
+          <WifiOff className="h-4 w-4" />
+          {stats
+            ? `Showing a cached snapshot from ${dateTime(new Date(staleAt).toISOString())}. Not real-time — figures may be behind the server.`
+            : "Live dashboard data is unavailable offline and no cached snapshot exists yet."}
+        </div>
+      )}
+      {!staleAt && dataSource === "local" && (
+        <div className="neu p-3 flex items-center gap-2 text-xs font-semibold text-[color:var(--warning)]">
+          <WifiOff className="h-4 w-4" />
+          Server unreachable — computed from this device's synced copy
+          {live.lastSyncedAt ? ` (last synced ${dateTime(new Date(live.lastSyncedAt).toISOString())})` : ""},
+          plus queue below. Not confirmed server figures.
+        </div>
+      )}
+      {!staleAt && pendingInfo.count > 0 && (
+        <div className="neu px-3 py-2 text-xs font-semibold text-[color:var(--warning)]">
+          Includes {pendingInfo.count} queued offline sale{pendingInfo.count === 1 ? "" : "s"} worth{" "}
+          {money(pendingInfo.total)} awaiting server confirmation
+          {pendingInfo.repayments > 0 ? `, and ${money(pendingInfo.repayments)} of queued credit repayments` : ""}.
+          These are local projections, not final figures.
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {cards.map((s, i) => (
           <motion.div
             key={s.label}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04 }}
-            className="neu p-4"
+            transition={{ delay: i * 0.03 }}
+            className="neu overflow-hidden"
           >
-            <div className="flex items-start justify-between mb-3">
+            <div className="panel-head">
+              <s.icon className="h-5 w-5" />
+              <span className="truncate">{s.label}</span>
+            </div>
+            <div className="px-4 py-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+              <div className="font-[family-name:var(--font-display)] text-2xl xl:text-[1.7rem] font-bold tracking-tight tabular-nums truncate">
+                {s.value}
+              </div>
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 shadow-[var(--shadow-neu-sm)] ${
                   s.tone === "primary"
-                    ? "neu-primary"
+                    ? "bg-primary text-primary-foreground"
                     : s.tone === "success"
-                    ? "bg-[color-mix(in_oklab,var(--success)_20%,transparent)] text-[color:var(--success)]"
+                    ? "bg-success text-primary-foreground"
                     : s.tone === "warning"
-                    ? "bg-[color-mix(in_oklab,var(--warning)_25%,transparent)] text-[color:var(--warning)]"
-                    : "neu-inset-sm text-primary"
+                    ? "bg-warning text-primary-foreground"
+                    : "bg-charcoal text-charcoal-foreground"
                 }`}
               >
                 <s.icon className="h-5 w-5" />
               </div>
             </div>
-            <div className="text-lg sm:text-xl xl:text-2xl font-bold tracking-tight tabular-nums">{s.value}</div>
-            <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
           </motion.div>
         ))}
       </div>
 
       <div className="grid lg:grid-cols-3 gap-4">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="neu p-5 lg:col-span-2 min-h-[320px]"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="font-semibold">Sales trend</h3>
-              <p className="text-xs text-muted-foreground">Last 7 days</p>
-            </div>
+        <div className="neu overflow-hidden lg:col-span-2">
+          <div className="panel-head">
+            <BarChart3 className="h-5 w-5" />
+            Sales Overview
+            <span className="ml-auto text-xs font-semibold rounded-md bg-charcoal-2 px-2.5 py-1">Last 7 days</span>
           </div>
-          <div className="h-64">
+          <div className="h-72 p-4">
             {trend.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-sm text-muted-foreground neu-inset-sm rounded-xl">
+              <div className="h-full flex items-center justify-center text-sm font-medium text-muted-foreground neu-inset-sm">
                 Loading…
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={trend} margin={{ left: -10, right: 10, top: 10 }}>
+                <AreaChart data={trend} margin={{ left: -6, right: 12, top: 10 }}>
                   <defs>
                     <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="var(--primary)" stopOpacity={0} />
+                      <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.03} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-                  <XAxis dataKey="day" stroke="var(--muted-foreground)" fontSize={12} />
-                  <YAxis stroke="var(--muted-foreground)" fontSize={12} />
+                  <CartesianGrid stroke="var(--border)" />
+                  <XAxis dataKey="day" stroke="var(--foreground)" fontSize={12} fontWeight={600} />
+                  <YAxis stroke="var(--foreground)" fontSize={12} fontWeight={600} />
                   <Tooltip
-                    contentStyle={{
-                      background: "var(--card)",
-                      border: "1px solid var(--border)",
-                      borderRadius: 12,
-                    }}
+                    contentStyle={{ background: "var(--charcoal)", border: 0, borderRadius: 8, color: "white" }}
+                    labelStyle={{ color: "white" }}
                     formatter={(v: any) => money(Number(v))}
                   />
-                  <Area type="monotone" dataKey="total" stroke="var(--primary)" strokeWidth={2} fill="url(#salesFill)" />
+                  <Area type="monotone" dataKey="total" stroke="var(--primary)" strokeWidth={3} fill="url(#salesFill)" dot={{ r: 4, fill: "var(--primary)", strokeWidth: 0 }} />
                 </AreaChart>
               </ResponsiveContainer>
             )}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-          className="neu p-5 min-h-[320px]"
-        >
-          <h3 className="font-semibold mb-1">Top selling products</h3>
-          <p className="text-xs text-muted-foreground mb-4">This week</p>
-          <div className="h-64">
-            {top.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-sm text-muted-foreground neu-inset-sm rounded-xl">
-                No sales yet.
-              </div>
-            ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={top} layout="vertical" margin={{ left: 10, right: 10 }}>
-                  <XAxis type="number" hide />
-                  <YAxis dataKey="name" type="category" width={110} stroke="var(--muted-foreground)" fontSize={11} />
-                  <Tooltip
-                    contentStyle={{
-                      background: "var(--card)",
-                      border: "1px solid var(--border)",
-                      borderRadius: 12,
-                    }}
-                  />
-                  <Bar dataKey="qty" fill="var(--primary)" radius={[0, 8, 8, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            )}
+        <div className="neu overflow-hidden">
+          <div className="panel-head">
+            <Zap className="h-5 w-5 text-primary" />
+            Quick Actions
           </div>
-        </motion.div>
+          <div className="p-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+            {quickActions.map((a) => (
+              <Link
+                key={a.to}
+                to={a.to}
+                className="neu-pressable flex flex-col items-center justify-center gap-2 py-4 px-2 text-center text-[13px] font-semibold"
+              >
+                <a.icon className="h-6 w-6" />
+                {a.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="neu overflow-hidden">
+        <div className="panel-head">
+          <Package className="h-5 w-5" />
+          Top Selling Products
+          <span className="ml-auto text-xs font-semibold rounded-md bg-charcoal-2 px-2.5 py-1">This week</span>
+        </div>
+        <div className="h-64 p-4">
+          {top.length === 0 ? (
+            <div className="h-full flex items-center justify-center text-sm font-medium text-muted-foreground neu-inset-sm">
+              No sales yet this week.
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={top} layout="vertical" margin={{ left: 10, right: 16 }}>
+                <XAxis type="number" hide />
+                <YAxis dataKey="name" type="category" width={150} stroke="var(--foreground)" fontSize={12} fontWeight={600} />
+                <Tooltip
+                  contentStyle={{ background: "var(--charcoal)", border: 0, borderRadius: 8, color: "white" }}
+                  labelStyle={{ color: "white" }}
+                />
+                <Bar dataKey="qty" fill="var(--primary)" radius={[0, 6, 6, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </div>
       </div>
     </div>
   );

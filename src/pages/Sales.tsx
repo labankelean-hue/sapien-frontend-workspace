@@ -305,7 +305,7 @@ export default function Sales() {
       {detail && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+            className="neu bg-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <div className="flex items-center gap-2 text-primary text-sm">

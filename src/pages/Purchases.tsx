@@ -654,7 +654,7 @@ export default function Purchases() {
       {openForm && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-3xl p-6 max-h-[90vh] overflow-y-auto">
+            className="neu bg-card w-full max-w-3xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-xl font-bold">New purchase order</h2>
               <button onClick={() => { setOpenForm(false); resetForm(); }} className="neu-pressable p-2">
@@ -787,7 +787,7 @@ export default function Purchases() {
       {openReceive && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6">
+            className="neu bg-card w-full max-w-lg p-6">
             <h2 className="text-xl font-bold mb-2">Receive {openReceive.order_no}</h2>
             <p className="text-sm text-muted-foreground mb-4">
               This will add all outstanding quantities into stock at {openReceive.branches?.name} and close the PO.
@@ -810,7 +810,7 @@ export default function Purchases() {
       {openPurchase && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-3xl p-6 max-h-[90vh] overflow-y-auto">
+            className="neu bg-card w-full max-w-3xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-xl font-bold">Record purchase</h2>
               <button onClick={() => { setOpenPurchase(false); resetPurchase(); }} className="neu-pressable p-2">

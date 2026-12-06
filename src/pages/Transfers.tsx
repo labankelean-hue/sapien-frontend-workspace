@@ -228,7 +228,7 @@ export default function Transfers() {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="neu bg-background p-6 w-full max-w-2xl">
+          <div className="neu bg-card p-6 w-full max-w-2xl">
             <div className="flex items-center justify-between mb-4"><h3 className="text-lg font-semibold">New Transfer</h3><button onClick={()=>setOpen(false)} className="neu-pressable p-2"><X className="h-4 w-4"/></button></div>
             <div className="grid gap-3">
               <label className="text-xs">From store</label>

@@ -810,7 +810,7 @@ export default function DistributorPos() {
       {showCheckout && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+            className="neu bg-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold">
                 Wholesale payment
@@ -934,7 +934,7 @@ export default function DistributorPos() {
         <>
           <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 print:hidden">
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-              className="neu bg-background w-full max-w-sm p-6 text-center">
+              className="neu bg-card w-full max-w-sm p-6 text-center">
               <div className="w-14 h-14 rounded-full bg-[color-mix(in_oklab,var(--success)_20%,transparent)] text-[color:var(--success)] flex items-center justify-center mx-auto mb-3">
                 <Check className="h-7 w-7" />
               </div>

@@ -461,7 +461,7 @@ export default function DistributorPricing() {
         return (
           <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-              className="neu bg-background w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+              className="neu bg-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-lg flex items-center gap-2"><Layers className="h-4 w-4 text-primary" /> Volume tiers — {p.name}</h3>
                 <button onClick={() => setTiersModal(null)} className="neu-pressable p-2"><X className="h-4 w-4" /></button>
@@ -516,7 +516,7 @@ export default function DistributorPricing() {
       {bulkOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-md p-6">
+            className="neu bg-card w-full max-w-md p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-lg flex items-center gap-2"><Percent className="h-4 w-4 text-primary" /> Bulk wholesale pricing</h3>
               <button onClick={() => setBulkOpen(null)} className="neu-pressable p-2"><X className="h-4 w-4" /></button>

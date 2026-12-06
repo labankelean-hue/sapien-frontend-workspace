@@ -330,7 +330,7 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-        className="neu bg-background w-full max-w-md p-6">
+        className="neu bg-card w-full max-w-md p-6">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-xl font-bold">{title}</h2>
           <button onClick={onClose} className="neu-pressable p-2"><X className="h-4 w-4" /></button>

@@ -470,7 +470,7 @@ export default function Credits() {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-md p-6"
+            className="neu bg-card w-full max-w-md p-6"
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold">Record payment</h2>
@@ -583,7 +583,7 @@ export default function Credits() {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="neu bg-background w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto"
+            className="neu bg-card w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between mb-4">
               <div>

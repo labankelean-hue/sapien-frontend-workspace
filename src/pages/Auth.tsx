@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { API_BASE, supabase } from "@/integrations/api/client";
 import { useAuth } from "@/lib/auth";
-const LOGO_URL = "/sapien-logo.png";
+import { SapienLogo } from "@/components/brand/SapienLogo";
 
 export default function AuthPage() {
   const [email, setEmail] = useState("");
@@ -70,11 +70,7 @@ export default function AuthPage() {
         className="w-full max-w-md neu p-8"
       >
         <div className="flex flex-col items-center mb-8">
-          <img
-            src={LOGO_URL}
-            alt="Sapien Farmcare — Agrovet Solutions"
-            className="w-40 h-40 object-contain mb-2"
-          />
+          <div className="w-full rounded-lg bg-sidebar py-5 mb-2"><SapienLogo /></div>
           <h1 className="text-xl font-bold mt-2">Sign in</h1>
           <p className="text-xs text-muted-foreground mt-1 text-center">
             Use the credentials provided by your administrator.
@@ -88,7 +84,7 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading || !setupChecked}
-            className="neu-success w-full py-3 font-semibold flex items-center justify-center gap-2 text-white"
+            className="neu-primary w-full py-3 font-bold flex items-center justify-center gap-2"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             Sign In
@@ -153,7 +149,7 @@ function SetupForm() {
         className="w-full max-w-md neu p-8"
       >
         <div className="flex flex-col items-center mb-6">
-          <img src={LOGO_URL} alt="Sapien Farmcare" className="w-32 h-32 object-contain mb-2" />
+          <div className="w-full rounded-lg bg-sidebar py-5 mb-2"><SapienLogo /></div>
           <h1 className="text-xl font-bold mt-2">First-run setup</h1>
           <p className="text-xs text-muted-foreground mt-1 text-center">
             Create the administrator account for this device. This data stays on this computer.
@@ -171,7 +167,7 @@ function SetupForm() {
           <button
             type="submit"
             disabled={loading}
-            className="neu-success w-full py-3 font-semibold flex items-center justify-center gap-2 text-white"
+            className="neu-primary w-full py-3 font-bold flex items-center justify-center gap-2"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             Create admin account
