@@ -14,5 +14,5 @@
 - `--background` is the solid grey desktop surface; floating surfaces (cards, modals, dropdowns) use `bg-card`, never `bg-background`.
 - `neu-success` renders as the orange primary action (legacy name); green (`--success`) is reserved for status indicators.
 - Card headers: a `neu overflow-hidden` card whose first child is `panel-head` (charcoal bar).
-- Fonts are bundled via @fontsource (Inter, Space Grotesk) so the Electron app works offline.
+- Fonts are system Verdana/Tahoma stacks (MikroTik look), so the Electron app needs no font downloads offline.
 - Brand mark is the SVG in src/components/brand/SapienLogo.tsx.

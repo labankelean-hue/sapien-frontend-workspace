@@ -1,8 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/space-grotesk";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,8 +10,8 @@
    ============================================================= */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: 2px;
+  --radius-md: 3px;
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 2px);
   --radius-2xl: calc(var(--radius) + 6px);
@@ -51,15 +49,15 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: Verdana, Tahoma, "DejaVu Sans", Geneva, sans-serif;
+  --font-display: Tahoma, Verdana, "DejaVu Sans", Geneva, sans-serif;
   --color-charcoal: var(--charcoal);
   --color-charcoal-2: var(--charcoal-2);
   --color-charcoal-foreground: var(--charcoal-foreground);
   --color-on-background: var(--on-background);
 
-  --shadow-neu: 0 5px 0 var(--shadow-lip), 0 9px 15px var(--shadow-drop);
-  --shadow-neu-sm: 0 3px 0 var(--shadow-lip), 0 5px 9px var(--shadow-drop);
+  --shadow-neu: 1px 1px 0 var(--shadow-lip), 2px 3px 6px var(--shadow-drop);
+  --shadow-neu-sm: inset 1px 1px 0 oklch(1 0 0 / 0.9), 0 1px 0 var(--shadow-lip);
   --shadow-neu-inset: none;
   --shadow-neu-inset-sm: none;
 }
@@ -67,7 +65,7 @@
 
 :root, .dark {
   color-scheme: light;
-  --radius: 0.5rem;
+  --radius: 0.1875rem;
   /* Desktop surface: solid mid-grey that fills the window */
   --background: oklch(0.616 0.01 286);
   --foreground: oklch(0.21 0.008 265);
@@ -133,9 +131,14 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "tnum" 1, "cv11" 1;
+    font-feature-settings: "tnum" 1;
+    font-size: 12px;
   }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+  table { font-size: 12px; }
+  table thead th { font-size: 11px; padding-top: 0.35rem !important; padding-bottom: 0.35rem !important; }
+  table tbody tr:nth-child(even) { background: var(--surface); }
+  label { font-size: 11px; }
   /* Data tables: charcoal column headers, solid body, clear separators */
   table thead tr { background: var(--charcoal); color: var(--charcoal-foreground); }
   table thead th { color: var(--charcoal-foreground) !important; font-weight: 600; }
@@ -165,13 +168,13 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.7rem 1rem;
-  background: var(--charcoal);
+  padding: 0.35rem 0.6rem;
+  background: linear-gradient(to bottom, var(--charcoal-2), var(--charcoal));
   color: var(--charcoal-foreground);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
-  border-bottom: 1px solid oklch(0 0 0 / 0.3);
+  font-size: 12px;
+  border-bottom: 1px solid oklch(0 0 0 / 0.4);
 }
 @utility neu-inset {
   background: var(--surface-2);
@@ -184,13 +187,13 @@
   border-radius: var(--radius-lg);
 }
 @utility neu-pressable {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: linear-gradient(to bottom, oklch(0.99 0 0), oklch(0.9 0.003 286));
+  border: 1px solid oklch(0.68 0.005 286);
   box-shadow: var(--shadow-neu-sm);
   border-radius: var(--radius-lg);
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   &:hover { background: var(--surface-2); border-color: color-mix(in oklab, var(--border) 55%, var(--foreground)); }
-  &:active { background: var(--muted); transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow-lip); }
+  &:active { background: var(--muted); box-shadow: inset 1px 1px 2px oklch(0 0 0 / 0.2); }
   &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 }
@@ -215,24 +218,24 @@
   border-radius: var(--radius-lg);
   transition: background-color 150ms ease;
   &:hover { background: color-mix(in oklab, var(--primary) 88%, black); }
-  &:active { background: color-mix(in oklab, var(--primary) 78%, black); transform: translateY(2px); }
+  &:active { background: color-mix(in oklab, var(--primary) 78%, black); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 @utility neu-input {
   width: 100%;
-  padding: 0.45rem 0.7rem;
-  border-radius: var(--radius-lg);
+  padding: 0.25rem 0.45rem;
+  border-radius: var(--radius-sm);
   background: oklch(1 0 0);
   color: var(--foreground);
-  border: 1px solid var(--input);
-  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.08);
-  font-size: 0.875rem;
+  border: 1px solid oklch(0.65 0.005 286);
+  box-shadow: inset 1px 1px 1px oklch(0 0 0 / 0.1);
+  font-size: 12px;
   outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
   &:hover { border-color: color-mix(in oklab, var(--input) 60%, var(--foreground)); }
   &:focus {
     border-color: var(--ring);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 22%, transparent);
+    box-shadow: inset 1px 1px 1px oklch(0 0 0 / 0.1);
   }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
