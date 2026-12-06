@@ -56,10 +56,17 @@
   --color-charcoal-foreground: var(--charcoal-foreground);
   --color-on-background: var(--on-background);
 
-  --shadow-neu: 1px 1px 0 var(--shadow-lip), 2px 3px 6px var(--shadow-drop);
-  --shadow-neu-sm: inset 1px 1px 0 oklch(1 0 0 / 0.9), 0 1px 0 var(--shadow-lip);
-  --shadow-neu-inset: none;
-  --shadow-neu-inset-sm: none;
+  /* Physical WinBox depth: crisp offset edges, never blurred or glowing. */
+  --shadow-neu: inset 1px 1px 0 var(--panel-highlight), inset -1px -1px 0 var(--panel-shade), 3px 3px 0 var(--shadow-drop);
+  --shadow-neu-sm: inset 1px 1px 0 var(--panel-highlight), inset -1px -1px 0 var(--panel-shade), 1px 1px 0 var(--shadow-drop);
+  --shadow-neu-inset: inset 1px 1px 0 var(--panel-shade), inset -1px -1px 0 var(--panel-highlight);
+  --shadow-neu-inset-sm: inset 1px 1px 0 var(--panel-shade);
+  --shadow-xs: 1px 1px 0 var(--shadow-drop);
+  --shadow-sm: 2px 2px 0 var(--shadow-drop);
+  --shadow-md: 3px 3px 0 var(--shadow-drop);
+  --shadow-lg: 4px 4px 0 var(--shadow-drop);
+  --shadow-xl: 5px 5px 0 var(--shadow-drop);
+  --shadow-2xl: 6px 6px 0 var(--shadow-drop);
 }
 
 
@@ -69,14 +76,15 @@
   /* Desktop surface: solid mid-grey that fills the window */
   --background: oklch(0.616 0.01 286);
   --foreground: oklch(0.21 0.008 265);
-  --on-background: oklch(0.99 0 0);
-  --surface: oklch(0.96 0.002 286);
-  --surface-2: oklch(0.925 0.003 286);
+  --on-background: oklch(0.21 0.008 265);
+  --surface: oklch(0.82 0.004 286);
+  --surface-2: oklch(0.75 0.005 286);
 
-  --card: oklch(0.97 0.002 286);
-  --card-foreground: oklch(0.21 0.008 265);
-  --popover: oklch(0.97 0.002 286);
-  --popover-foreground: oklch(0.21 0.008 265);
+  /* Grey working panels; white is reserved for receipt/invoice paper. */
+  --card: oklch(0.8 0.005 286);
+  --card-foreground: oklch(0.19 0.008 265);
+  --popover: oklch(0.8 0.005 286);
+  --popover-foreground: oklch(0.19 0.008 265);
 
   /* Charcoal panel headers */
   --charcoal: oklch(0.27 0.01 260);
@@ -87,12 +95,12 @@
   --primary: oklch(0.69 0.2 45);
   --primary-foreground: oklch(0.99 0 0);
 
-  --secondary: oklch(0.92 0.003 286);
-  --secondary-foreground: oklch(0.21 0.008 265);
-  --muted: oklch(0.92 0.003 286);
-  --muted-foreground: oklch(0.5 0.012 260);
-  --accent: oklch(0.93 0.04 55);
-  --accent-foreground: oklch(0.21 0.008 265);
+  --secondary: oklch(0.74 0.005 286);
+  --secondary-foreground: oklch(0.19 0.008 265);
+  --muted: oklch(0.73 0.005 286);
+  --muted-foreground: oklch(0.32 0.01 260);
+  --accent: oklch(0.72 0.025 55);
+  --accent-foreground: oklch(0.19 0.008 265);
 
   --destructive: oklch(0.57 0.21 27);
   --destructive-foreground: oklch(0.99 0 0);
@@ -100,12 +108,14 @@
   --success: oklch(0.55 0.15 148);
   --warning: oklch(0.62 0.15 65);
 
-  --border: oklch(0.86 0.004 286);
-  --input: oklch(0.82 0.005 286);
+  --border: oklch(0.48 0.008 286);
+  --input: oklch(0.48 0.008 286);
   --ring: oklch(0.69 0.2 45);
 
-  --shadow-lip: oklch(0.27 0.01 260 / 0.12);
-  --shadow-drop: oklch(0.18 0.01 260 / 0.24);
+  --panel-highlight: oklch(0.9 0.004 286);
+  --panel-shade: oklch(0.5 0.008 286);
+  --shadow-lip: oklch(0.27 0.01 260 / 0.35);
+  --shadow-drop: oklch(0.18 0.01 260 / 0.48);
 
   --sidebar: oklch(0.25 0.01 260);
   --sidebar-foreground: oklch(0.96 0 0);
@@ -149,7 +159,7 @@
 }
 
 /* =============================================================
-   Surface utilities — solid fills, hairline borders, soft depth
+   Surface utilities — solid grey fills, bevelled edges, hard depth
    ============================================================= */
 @utility neu {
   background: var(--card);
@@ -179,16 +189,18 @@
 @utility neu-inset {
   background: var(--surface-2);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-neu-inset);
   border-radius: var(--radius-lg);
 }
 @utility neu-inset-sm {
   background: var(--surface-2);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-neu-inset-sm);
   border-radius: var(--radius-lg);
 }
 @utility neu-pressable {
-  background: linear-gradient(to bottom, oklch(0.99 0 0), oklch(0.9 0.003 286));
-  border: 1px solid oklch(0.68 0.005 286);
+  background: linear-gradient(to bottom, oklch(0.84 0.004 286), oklch(0.74 0.005 286));
+  border: 1px solid oklch(0.48 0.008 286);
   box-shadow: var(--shadow-neu-sm);
   border-radius: var(--radius-lg);
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
