@@ -1,3 +1,8 @@
+# Environment / secrets — never commit
+.env
+.env.*
+!.env.example
+
 # Logs
 logs
 *.log
@@ -19,6 +24,24 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+
+# Secrets / credentials — never commit (S0-006 findings)
+sappen ssh acces/
+release-upload/env.json
+supabase/data-export/
+supabase/dump-all.sql
+
+# Machine-local tooling & build artifacts
+.tools/
+pos-desktop/release/
+pos-desktop/release-verify/
+pos-desktop/dist-electron/
+
+# Stray local artifacts
+nul
+probe-*.json
+res2.jsonl
+*.zip
 
 # Editor directories and files
 .vscode/*
