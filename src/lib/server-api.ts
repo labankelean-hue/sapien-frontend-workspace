@@ -1,7 +1,7 @@
 import { getRequest } from "@tanstack/react-start/server";
 
 export function apiBaseUrl(): string {
-  const base = process.env.API_URL || process.env.VITE_API_URL || "http://127.0.0.1:8000/api/v1";
+  const base = process.env.API_URL || process.env.VITE_API_URL || "https://pos.pandatechs.co.ke/api/v1";
   return base.replace(/\/$/, "");
 }
 

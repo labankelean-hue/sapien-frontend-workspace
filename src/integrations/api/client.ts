@@ -19,7 +19,7 @@ const IS_DESKTOP =
 const API_BASE = (
   IS_DESKTOP && typeof window !== "undefined"
     ? `${window.location.origin}/api/v1`
-    : env.VITE_API_URL || "http://127.0.0.1:8000/api/v1"
+    : env.VITE_API_URL || "https://pos.pandatechs.co.ke/api/v1"
 ).replace(/\/$/, "");
 const STORAGE_KEY = "sapien.api.session";
 
