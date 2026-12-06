@@ -218,7 +218,6 @@
   &:active { background: color-mix(in oklab, var(--primary) 78%, black); transform: translateY(2px); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
-}
 @utility neu-input {
   width: 100%;
   padding: 0.45rem 0.7rem;
